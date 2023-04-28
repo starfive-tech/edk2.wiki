@@ -65,7 +65,7 @@ Perform the following to flash U-Boot SPL, UEFI and Linux image into SD Card:
 
 ![image](https://user-images.githubusercontent.com/132041056/235085117-1b638d40-31e0-474c-ab29-bd0ad1dbe208.png)
 
-> /dev/sdb is my SD Card path. Your's might be different
+> Take note that your SD Card path might be different than /dev/sdb shown in example above.
 2. Format SD Card into the following format:
 
 | Device | Start | End | Sectors | Size | Type |
