@@ -199,4 +199,34 @@ Result:
 ![image](https://user-images.githubusercontent.com/132041056/235090723-fa113113-65b9-4a4d-b391-89be3ae2b60f.png)
 
 ## 9. Booting Linux in Starfive VisionFive2 board
-Work in progress...
+1. Select a device that contains the Linux EFI image in UEFI Shell:
+```
+> FS1:
+> ls
+```
+Note: FS1 is just an example. You may select other devices FS* that contains the image as well.
+Result:
+
+![image](https://user-images.githubusercontent.com/132041056/236391620-78e1b2a6-80c5-458e-9c65-dab9c5bcf620.png)
+
+2. Load initramfs
+```
+> initrd initramfs.cpio
+```
+
+3. Load and run the Linux EFI image
+```
+> linux-riscv64.efi  console=tty1 console=ttyS0,115200 debug rootwait earlycon=sbi
+```
+Result:
+
+4. Verify that Linux is booting from UEFI
+```
+> root
+> ls -l /sys/firmware/efi
+```
+
+Result:
+
+![image](https://user-images.githubusercontent.com/132041056/236394663-b2ace573-555f-4ea8-8787-6b90b99bd3b8.png)
+
