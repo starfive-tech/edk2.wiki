@@ -202,7 +202,8 @@ Result:
 > FS1:
 > ls
 ```
-Note: FS1 is just an example. You may select other devices FS* that contains the image as well.
+> Note: FS1 is just an example. You may select other devices FS* that contains the image as well.
+
 Result:
 
 ![image](https://user-images.githubusercontent.com/132041056/236391620-78e1b2a6-80c5-458e-9c65-dab9c5bcf620.png)
