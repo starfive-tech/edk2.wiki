@@ -179,15 +179,13 @@ Connect the jumper wire between the USB-to-Serial converter and the Debug pins o
 ![image](https://user-images.githubusercontent.com/132041056/235090195-b295813d-17de-4c29-900e-456c3f83b2a7.png)
 
 ## 8. Boot UEFI Shell in Starfive VisionFive2 board
-1. Set board to boot from “SD Card”
+1. Set board to boot from “SD Card” or "eMMC" if mounted
 
-![image](https://user-images.githubusercontent.com/132041056/235090249-1f6f8815-3bac-4123-83e7-e78d46c8488c.png)
+
+![image](https://user-images.githubusercontent.com/132041056/236396430-1cf57777-7033-4117-85cf-c16e4471aaef.png)
+> Note: If boot from eMMC, hold the reset button more than 3 second to reset the board.
 
 2. Power up the board
-Result:
-
-![image](https://user-images.githubusercontent.com/132041056/235090320-9c7f0e9f-4265-40d1-9ef0-933a56b81ce4.png)
-
 3. List all and read mapped partitions in SD Card and eMMC (if mounted)
 ```
 > map -r
