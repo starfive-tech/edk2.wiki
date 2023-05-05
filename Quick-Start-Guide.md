@@ -216,7 +216,6 @@ Result:
 ```
 > linux-riscv64.efi  console=tty1 console=ttyS0,115200 debug rootwait earlycon=sbi
 ```
-Result:
 
 4. Verify that Linux is booting from UEFI
 ```
