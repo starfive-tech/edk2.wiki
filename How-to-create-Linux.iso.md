@@ -11,7 +11,7 @@ export CROSS_COMPILE= <RISCV_tool_chain>
 ```
 > git clone https://github.com/starfive-tech/linux
 > cd linux
-> git checkout VF2_510_v2.11.5 
+> git checkout VF2_v2.11.5
 ```
 3. Compile Linux code
 ```
