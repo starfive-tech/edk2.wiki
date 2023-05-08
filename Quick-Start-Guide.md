@@ -13,7 +13,8 @@ export PACKAGES_PATH=<project_path>/vf2_uefi/edk2:<project_path>/vf2_uefi/edk2-p
 export EDK_TOOLS_PATH=<project_path>/vf2_uefi/riscv-edk2/BaseTools
 ```
 > _<RISCV_tool_chain> - version 10.0.2_
-3. Download U-Boot SPL, Linux, and SD Card images from [here](https://github.com/starfive-tech/edk2/releases/tag/REL_VF2_APR2023).
+3. Download U-Boot SPL, Linux, and SD Card images from [here](https://github.com/starfive-tech/edk2/releases).
+> Refer [here](https://github.com/starfive-tech/edk2/wiki/How-to-create-Linux.iso) documentation for detail instruction to generate linux.iso
 
 ## 2. Clone Starfive VisionFive2 EDK2 and EDK2-Platform code
 Perform the following steps to download the codes:
