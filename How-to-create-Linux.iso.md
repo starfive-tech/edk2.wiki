@@ -63,6 +63,7 @@ exec /bin/sh
 ```
 8. Create and gzip initramfs
 ```
+> cd initramfs
 > find . -print0 | cpio --null -ov --format=newc > initramfs.cpio 
 > gzip ./initramfs.cpio
 ```
