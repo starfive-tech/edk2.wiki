@@ -73,7 +73,7 @@ Perform the following to flash U-Boot SPL, UEFI and Linux image into SD Card:
 | ------ | ----- | --- | ------- | ---- | ---- |
 | /dev/sd*1 | 4096 | 8191 | 4096 | 2M | HiFive BBL |
 | /dev/sd*2 | 8192 | 16383 | 8192 | 4M | HiFive FBBL |
-| /dev/sd*3 | 16384 | 221184 | 204800 | 100M | EFI System |
+| /dev/sd*3 | 16384 | 221184 | 204801 | 100M | EFI System |
 
 Format SD Card to GPT format
 Create partition 1 as “HiFive BBL” type
