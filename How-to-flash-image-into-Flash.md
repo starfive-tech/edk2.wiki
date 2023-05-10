@@ -1,4 +1,4 @@
-# Flash image into eMMC
+# Flash image into flash
 
 ## Start TeraTerm
 1. Download Tera Term with this [link](https://osdn.net/projects/ttssh2/releases/)
