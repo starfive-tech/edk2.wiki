@@ -114,6 +114,14 @@ Write the partition format to SD Card
 ```
 > w
 ```
+Verify partitions
+```
+> sudo fdisk -l
+```
+Result:
+
+![image](https://github.com/starfive-tech/edk2/assets/132041056/4c077cd1-10e7-4e6b-ab9d-cb0cfa5fc697)
+
 3. Download images into each SD Card partition
 ```
 > sudo dd if=u-boot-spl.bin.normal.out of=/dev/sd*1 bs=4096 oflag=direct
@@ -129,14 +137,17 @@ Write the partition format to SD Card
 > Replace "*" with the character of your SD Card path
 
 ## 5. Flash image into eMMC (optional)
-Refer to [here](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-eMMC)
+Please refer to the guide [here](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-eMMC)
 
-## 6. Connect FTDI to Starfive VisionFive2 board
+## 6. Flash image into flash (optional)
+Please refer to the guide [here](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-Flash)
+
+## 7. Connect FTDI to Starfive VisionFive2 board
 Connect the jumper wire between the USB-to-Serial converter and the Debug pins of VisionFive 2 40-pin GPIO header. The following figure is an example:
 
 ![image](https://user-images.githubusercontent.com/132041056/235090044-87c3e54a-e63b-4b9f-9067-e409abd09112.png)
 
-## 7. Start TeraTerm
+## 8. Start TeraTerm
 1. Download Tera Term with this [link](https://osdn.net/projects/ttssh2/releases/)
 2. Setup Tera Term:
 
@@ -144,15 +155,15 @@ Connect the jumper wire between the USB-to-Serial converter and the Debug pins o
 
 ![image](https://user-images.githubusercontent.com/132041056/235090195-b295813d-17de-4c29-900e-456c3f83b2a7.png)
 
-## 8. Boot UEFI Shell in Starfive VisionFive2 board
-1. Set board to boot from “SD Card” or "eMMC" if mounted
+## 9. Booting into UEFI Shell in Starfive VisionFive2 board
+1. Set board to boot from SD Card or eMMC or Flash
 
+![image](https://github.com/starfive-tech/edk2/assets/132041056/c1b99fc9-38a9-4273-aabf-af438aabb2f9)
 
-![image](https://user-images.githubusercontent.com/132041056/236396430-1cf57777-7033-4117-85cf-c16e4471aaef.png)
-> Note: If boot from eMMC, hold the reset button more than 3 second to reset the board.
+> Note: If booting from eMMC, hold the reset button for more than 3 seconds to reset the board.
 
 2. Power up the board
-3. List all and read mapped partitions in SD Card and eMMC (if mounted)
+3. List all and read mapped partitions in SD Card, eMMC and Flash
 ```
 > map -r
 > FS0:
@@ -162,7 +173,7 @@ Result:
 
 ![image](https://user-images.githubusercontent.com/132041056/235090723-fa113113-65b9-4a4d-b391-89be3ae2b60f.png)
 
-## 9. Booting Linux in Starfive VisionFive2 board
+## 10. Booting into Linux in Starfive VisionFive2 board
 1. Select a device that contains the Linux EFI image in UEFI Shell:
 ```
 > FS1:
