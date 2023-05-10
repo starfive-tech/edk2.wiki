@@ -76,6 +76,10 @@ Perform the following to flash U-Boot SPL, UEFI and Linux image into SD Card:
 | /dev/sd*3 | 16384 | 221184 | 204801 | 100M | EFI System |
 
 Format SD Card to GPT format
+```
+> sudo parted /dev/sd* mklabel gpt
+```
+> /dev/sd* – Replace “*” with the actual character of your sd card
 Create partition 1 as “HiFive BBL” type
 ```
 > sudo fdisk /dev/sd*
@@ -125,46 +129,7 @@ Write the partition format to SD Card
 > Replace "*" with the character of your SD Card path
 
 ## 5. Flash image into eMMC (optional)
-Setup TFTP server:
-
-1. Download TFTP tool with this [link](https://tftpd64.software.informer.com/)
-2. Identify the server ethernet IP address in the TFTP64 tool.
-
-![image](https://user-images.githubusercontent.com/132041056/235088767-52807613-8469-45b6-b9ae-e56a594f451f.png)
-
-3. Browse the images files folder using TFTP64 tool:
-* Click the “Browse” icon in the tool.
-* Search for the folder containing all the images.
-* Click “Show Dir” to view all the files in the selected folder.
-* Make sure all the files are present as shown in Figure below:
-
-![image](https://user-images.githubusercontent.com/132041056/235088987-2f14ef14-4826-4795-ae6b-b42e66f9328f.png)
-
-Perform the following to flash UEFI, U-Boot SPL and Linux image into eMMC:
-1. Set board to boot from “Flash” 
-Note: Make sure Flash have working U-Boot if not, refer to [here](https://doc-en.rvspace.org/VisionFive2/SDK_Quick_Start_Guide/VisionFive2_SDK_QSG/recovering_bootloader%20-%20vf2.html).
-2. Connect the board ethernet to the same router as the server.
-3. Setup environment:
-```
-> setenv serverip 192.168.0.100
-> setenv ipaddr 192.168.0.101
-> setenv gatewayip 192.168.0.1
-```
-4. Flash sdcard.img file into eMMC.
-```
-> tftpboot 0x90000000 192.168.0.100:sdcard.img
-> mmc write 0x90000000 0x0 0x190029
-```
-5. Replace partition 1-2
-```
-> tftpboot 0x90000000 192.168.0.100:u-boot-spl.bin.normal.out
-> mmc write 0x90000000 0x1000 0x1000
-> tftpboot 0x90000000 192.168.0.100:JH7110.fd
-> mmc write 0x90000000 0x2000 0x2000
-```
-> u-boot-spl.bin.normal.out - Can get from “1. Prerequisite” section
-
-> JH7110.fd – Can get from “3. Building EDK2 and EDK2-Platform code” section
+Refer to [here](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-eMMC)
 
 ## 6. Connect FTDI to Starfive VisionFive2 board
 Connect the jumper wire between the USB-to-Serial converter and the Debug pins of VisionFive 2 40-pin GPIO header. The following figure is an example:
