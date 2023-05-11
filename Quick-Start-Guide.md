@@ -63,8 +63,8 @@ Please refer to the guide [here](https://github.com/starfive-tech/edk2/wiki/How-
 ## 5. Flash image into eMMC (optional)
 Please refer to the guide [here](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-eMMC)
 
-## 6. Flash image into flash (optional)
-Please refer to the guide [here](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-Flash)
+## 6. Flash image into QSPI flash (optional)
+Please refer to the guide [here](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-QSPI-Flash)
 
 ## 7. Connect FTDI to Starfive VisionFive2 board
 Connect the jumper wire between the USB-to-Serial converter and the Debug pins of VisionFive 2 40-pin GPIO header. The following figure is an example:
@@ -80,14 +80,14 @@ Connect the jumper wire between the USB-to-Serial converter and the Debug pins o
 ![image](https://user-images.githubusercontent.com/132041056/235090195-b295813d-17de-4c29-900e-456c3f83b2a7.png)
 
 ## 9. Booting into UEFI Shell in Starfive VisionFive2 board
-1. Set board to boot from SD Card or eMMC or Flash
+1. Set board to boot from SD Card or eMMC or QSPI Flash
 
 ![image](https://github.com/starfive-tech/edk2/assets/132041056/c1b99fc9-38a9-4273-aabf-af438aabb2f9)
 
 > Note: If booting from eMMC, hold the reset button for more than 3 seconds to reset the board.
 
 2. Power up the board
-3. List all and read mapped partitions in SD Card, eMMC and Flash
+3. List all and read mapped partitions in SD Card, eMMC and QSPI Flash
 ```
 > map -r
 > FS0:
