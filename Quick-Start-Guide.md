@@ -27,14 +27,12 @@ Perform the following steps to download the codes:
 2. Checkout Starfive VisionFive2 EDK2 tag
 ```
 > cd edk2
-> git checkout REL_VF2_APR2023
 > git submodule update --init
 > cd ..
 ```
 3. Checkout Starfive VisionFive2 EDK2-Platform tag
 ```
 > cd edk2-platforms
-> git checkout REL_VF2_APR2023
 > git submodule update --init
 > cd ..
 ```
