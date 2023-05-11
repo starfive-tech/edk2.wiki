@@ -1,4 +1,4 @@
-# Flash image into flash
+# Flash image into QSPI flash
 
 ## Start TeraTerm
 1. Download Tera Term with this [link](https://osdn.net/projects/ttssh2/releases/)
