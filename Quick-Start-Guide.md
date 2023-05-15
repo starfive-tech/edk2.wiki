@@ -95,7 +95,8 @@ Result:
 
 ![image](https://user-images.githubusercontent.com/132041056/235090723-fa113113-65b9-4a4d-b391-89be3ae2b60f.png)
 
-## 10. Booting into Linux in Starfive VisionFive2 board
+## 10. Booting into Linux in Starfive VisionFive2 board manually
+> Linux auto-boot can be enabled by creating a startup.nsh file based on the guide [here](https://github.com/starfive-tech/edk2/wiki/How-to-create-Linux.iso)
 1. Select a device that contains the Linux EFI image in UEFI Shell:
 ```
 > FS1:
