@@ -68,6 +68,15 @@ exec /bin/sh
 > gzip ./initramfs.cpio
 ```
 
+## Create "startup.nsh" (Optional)
+1. Create a file name "startup.nsh"
+2. Copy the following and save the file
+```
+initrd initramfs.cpio.gz
+linux-riscv64.efi console=tty1 console=ttyS0,115200 earlycon=sbi rootwait
+```
+> This script is used for UEFI Shell to auto-load initramfs and linux image during device boot up
+
 ## Create "linux.iso"
 1. Query the loop device
 ```
@@ -84,6 +93,10 @@ exec /bin/sh
 ```
 > sudo cp linux-riscv64.efi /mnt
 > sudo cp initramfs.cpio.gz /mnt
+> sudo mkdir /mnt/efi
+> sudo mkdir /mnt/efi/boot
+> sudo cp startup.nsh /mnt/efi/boot
 > sudo umount /mnt
 > sudo losetup -d /dev/$loop
 ```
+> Copy startup.nsh is optional, ignore if not using it
