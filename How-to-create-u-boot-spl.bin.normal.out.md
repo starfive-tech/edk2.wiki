@@ -14,7 +14,7 @@ export CROSS_COMPILE= <RISCV_tool_chain>
 > git checkout VF2_v2.11.5
 ```
 3. Apply patch to U-Boot
-> Download patch from [here](https://github.com/starfive-tech/edk2/releases)
+> Download patch（uboot_spl_patch.zip）from [here](https://github.com/starfive-tech/edk2/releases)
 ```
 > cd u-boot
 > git apply < 0001_u-boot_spl_edk2.patch
