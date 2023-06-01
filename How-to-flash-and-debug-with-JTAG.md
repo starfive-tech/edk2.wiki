@@ -1,4 +1,3 @@
-# How to flash and debug with JTAG
 
 ## Start TeraTerm
 1. Download Tera Term with this [link](https://osdn.net/projects/ttssh2/releases/)
@@ -19,23 +18,22 @@ Table 1: JTAG Pin Connection
 | JTAG TRSTN| 36 | GPIO36 |
 > Debugger used "Olimex Tiny-H"
 
-## Go into Recovery Mode
-1. Download the latest recovery image from [here](https://github.com/starfive-tech/Tools/tree/master/recovery)
-1. Set VisionFive2 board to recovery mode
+## Create U-Boot SPL for debugging
+1. Download and unzip "debug_tools.zip" from [here](https://github.com/starfive-tech/edk2/releases)
+2. Apply "0001-U-Boot_SPL_debug.patch" patch into U-Boot project
+```
+cd <uboot project folder>
+git apply < 0001-U-Boot_SPL_debug.patch
+```
+3. Recompile U-Boot SPL (can refer [here](https://github.com/starfive-tech/edk2/wiki/How-to-create-u-boot-spl.bin.normal.out))
+4. Flash U-Boot SPL into the boot device of your choice ([SD Card](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-SD-Card), [QSPI Flash](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-QSPI-Flash), or [eMMC](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-eMMC))
+5. Select the boot device (refer to [here](https://github.com/starfive-tech/edk2/wiki/How-to-flash-image-into-eMMC))
+6. Power up the board and TeraTerm will display the following message:
 
-![image](https://github.com/starfive-tech/edk2/assets/132041056/0069d1ad-3368-4a07-8fd2-3c178d9305c3)
+![image](https://github.com/starfive-tech/edk2/assets/132041056/31d42c65-4c89-4c96-bfa5-5841d706ba16)
 
-2. Power up the board
-3. Load recovery image
-
-![image](https://github.com/starfive-tech/edk2/assets/132041056/88a06be7-dd33-43b7-97ff-debf26c88812)
-
-4. Greet with recovery menu as shown below
-
-![image](https://github.com/starfive-tech/edk2/assets/132041056/fc4d553c-a236-42d8-8957-9a4acbcbecb1)
-
-## Connect to VisionFive 2 Board
-1. Download and unzip "debug_tools.zip" from [here](?????)
+## Connect to VisionFive 2
+1. Download and unzip "debug_tools.zip" from [here](https://github.com/starfive-tech/edk2/releases)
 2. Copy JH7110.fd to the same folder as debug_tools
 > Refer here [download](https://github.com/starfive-tech/edk2/releases) or [build](https://github.com/starfive-tech/edk2/wiki/Quick-Start-Guide) JH7110.fd
 2. Launch the terminal and run OpenOCD
