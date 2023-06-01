@@ -1,6 +1,5 @@
 # How to create u-boot-spl.bin.normal.out from scratch
 
-## Create "linux_riscv64.efi"
 1. Setup environment
 ```
 export ARCH=riscv 
