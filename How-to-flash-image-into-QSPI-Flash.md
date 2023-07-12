@@ -1,30 +1,46 @@
 # Flash image into QSPI flash
 
-## Start TeraTerm
-1. Download Tera Term with this [link](https://osdn.net/projects/ttssh2/releases/)
-2. Setup Tera Term:
+## Setup TFTP server:
 
-![image](https://user-images.githubusercontent.com/132041056/235090180-3b7c87fd-f0c3-4d61-bea5-feda65a7c585.png)
+1. Download TFTP tool with this [link](https://tftpd64.software.informer.com/)
+2. Identify the server ethernet IP address in the TFTP64 tool.
 
-![image](https://user-images.githubusercontent.com/132041056/235090195-b295813d-17de-4c29-900e-456c3f83b2a7.png)
+![image](https://user-images.githubusercontent.com/132041056/235088767-52807613-8469-45b6-b9ae-e56a594f451f.png)
 
-## Prepare board for flashing
-1. Download the latest recovery image from [here](https://github.com/starfive-tech/Tools/tree/master/recovery)
-1. Set VisionFive2 board to recovery mode
+3. Browse the images files folder using TFTP64 tool:
+* Click the “Browse” icon in the tool.
+* Search for the folder containing all the images.
+* Click “Show Dir” to view all the files in the selected folder.
+* Make sure all the files are present as shown in Figure below:
 
-![image](https://github.com/starfive-tech/edk2/assets/132041056/0069d1ad-3368-4a07-8fd2-3c178d9305c3)
+![image](https://github.com/starfive-tech/edk2/assets/132041056/ea715ec5-e182-41cd-b327-547b19e920ec)
 
-2. Power up the board
-3. Load recovery image
+## Perform the following to flash images into eMMC:
+1. Set VisionFive2 board to boot from “Flash” 
 
-![image](https://github.com/starfive-tech/edk2/assets/132041056/88a06be7-dd33-43b7-97ff-debf26c88812)
+![image](https://github.com/starfive-tech/edk2/assets/132041056/30d06f07-d1a5-497a-afbb-33d832e2cc50)
 
-4. Greet with recovery menu as shown below
-
-![image](https://github.com/starfive-tech/edk2/assets/132041056/fc4d553c-a236-42d8-8957-9a4acbcbecb1)
-
-5. Select option "0" to flash U-Boot SPL image into flash
-6. Send "u-boot-spl.bin.normal.out" using the similar step as "Step 3" above
-7. Select option "2" to flash UEFI image into flash
-8. Send "JH7110.fd" using the similar step as "Step 3" above
+> Note: Make sure Flash has a working U-Boot if not, refer to [here](https://doc-en.rvspace.org/VisionFive2/SDK_Quick_Start_Guide/VisionFive2_SDK_QSG/recovering_bootloader%20-%20vf2.html).
+2. Connect the board ethernet to the same router as the server.
+3. Setup environment:
+```
+> setenv serverip 192.168.0.100
+> setenv ipaddr 192.168.0.101
+> setenv gatewayip 192.168.0.1
+```
+> Replace the above ip according to your environment
+4. Initialize SPI flash
+```
+> sf probe
+```
+5. Flash u-boot-spl.bin.normal.out into flash
+```
+> tftpboot 0xa0000000 ${serverip}:u-boot-spl.bin.normal.out
+> sf update 0xa0000000 0x0 $filesize
+```
+6. Flash JH7110.fd into flash
+```
+tftpboot 0xa0000000 ${serverip}:JH7110.fd
+sf update 0xa0000000 0x100000 $filesize
+```
 > Image files can build from quick start guide [here](https://github.com/starfive-tech/edk2/wiki/Quick-Start-Guide) or download from release page [here](https://github.com/starfive-tech/edk2/releases)
