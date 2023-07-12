@@ -28,6 +28,7 @@
 > setenv ipaddr 192.168.0.101
 > setenv gatewayip 192.168.0.1
 ```
+> Replace the above ip according to your environment
 4. Flash sdcard.img file into eMMC.
 ```
 > tftpboot 0x90000000 192.168.0.100:sdcard.img
