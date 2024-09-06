@@ -8,9 +8,10 @@ Before compiling EDK2 and EDK2-Platform code ensure you perform the following st
 ```
 2. Setup environment
 ```
-export GCC5_RISCV64_PREFIX= <RISCV_tool_chain>
+export GCC5_RISCV64_PREFIX=<RISCV_tool_chain>
 export PACKAGES_PATH=<project_path>/vf2_uefi/edk2:<project_path>/vf2_uefi/edk2-platforms
-export EDK_TOOLS_PATH=<project_path>/vf2_uefi/riscv-edk2/BaseTools
+export EDK_TOOLS_PATH=<project_path>/vf2_uefi/edk2/BaseTools
+export WORKSPACE=<project_path>/vf2_uefi
 ```
 > _<RISCV_tool_chain> - version 10.0.2_
 3. Download U-Boot SPL, Linux, and SD Card images from [here](https://github.com/starfive-tech/edk2/releases).
