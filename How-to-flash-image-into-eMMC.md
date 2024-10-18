@@ -35,7 +35,7 @@
 > mmc write 0x90000000 0x0 0x190029
 ```
 > Image files can download from release page [here](https://github.com/starfive-tech/edk2/releases)
-5. Replace partition 1-2
+5. Replace partition 1-2 (if required to update SPL or EDK2 image)
 ```
 > tftpboot 0x90000000 192.168.0.100:u-boot-spl.bin.normal.out
 > mmc write 0x90000000 0x1000 0x1000
