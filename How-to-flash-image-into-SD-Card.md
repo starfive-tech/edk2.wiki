@@ -1,7 +1,6 @@
 # Flash image into SD Card
 
-## Create SD Card partition manually (Optional)
-> This section is optional. Skip to "Load pre-build disk image into SD Card" section to populate the SD Card using tools.
+## Create SD Card partition manually (LINUX 1/2)
 1. Locate your SD Card
 ```
 > sudo fdisk -l
@@ -40,16 +39,7 @@ Result:
 
 ![image](https://github.com/starfive-tech/edk2/assets/132041056/2664f667-b156-4fd9-851c-b3b5199663dc)
 
-## Load pre-build disk image into SD Card
-> Skip this section if created the SD Card partition manually.
-1. Download balenaEtcher [here](https://www.balena.io/etcher)
-2. Download sdcard.img from release page [here](https://github.com/starfive-tech/edk2/releases)
-3. Using balenaEtcher 
-
-![image](https://github.com/starfive-tech/edk2/assets/132041056/760cc49c-9430-4ccc-90fc-e9788c5b930f)
-
-
-## Download images into each SD Card partition
+## Download images into each SD Card partition (LINUX 2/2)
 1. Locate your SD Card
 ```
 > sudo fdisk -l
@@ -67,3 +57,10 @@ Result:
 > Latest image files can build from quick start guide [here](https://github.com/starfive-tech/edk2/wiki/Quick-Start-Guide) or download from release page [here](https://github.com/starfive-tech/edk2/releases)
 
 > Replace "*" with the character of your SD Card path
+
+## Load pre-build disk image into SD Card (WINDOWS)
+1. Download balenaEtcher [here](https://www.balena.io/etcher)
+2. Download sdcard.img from release page [here](https://github.com/starfive-tech/edk2/releases)
+3. Using balenaEtcher 
+
+![image](https://github.com/starfive-tech/edk2/assets/132041056/760cc49c-9430-4ccc-90fc-e9788c5b930f)
